@@ -46,8 +46,8 @@ NOTE: some methods work refer to "selected cards." This means that they should b
 + `remove()` - removes selected cards and returns a new Pile object containing those cards. Deselects the previous selection.
     * Returns a new Pile object.
 + `reverse()` - reverses the order of the cards in this Pile. Selections are preserved; reversing the cards does not change which ones are selected. They are tracked.
-+ `select(selector)` - possibly the most important method of a Pile object. If given a selector object, this will modify the current selection. See the section on <u>Selectors</u> for more info. If selector is `true`, then all the cards will be selected. If selector is a number, it will be treated as an index selector. If no selector is provided, then everything will be deselected. Subsequent calls to select will modify the selection rather than replace it.
-    * __selector__: a Selector object, a valid index, `true` or nothing.
++ `select(selector)` - possibly the most important method of a Pile object. If given a selector object, this will modify the current selection. See the section on [Selectors](#selectors) for more info. If the selector is a function, it will be passed over all the cards in the Pile and if it returns true then the card will be selected. If selector is `true`, then all the cards will be selected. If selector is a number, it will be treated as an index selector. If no selector is provided, then everything will be deselected. Subsequent calls to select will modify the selection rather than replace it.
+    * __selector__: a Selector object, a function(card:Card, index:Number, selected:Boolean), a valid index, `true` or nothing.
 + `size()` - returns the number of cards in this Pile.
     * Returns a number
 + `stringSelected()` - returns a string representing the rank, suit and index of the selected cards in this Pile. Used for debugging.
