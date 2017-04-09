@@ -61,3 +61,30 @@ NOTE: some methods work refer to "selected cards." This means that they should b
     * __tags__ an Object or a String.
 + `view()` - returns an array of copies of the selected cards. Changes made to cards in this array will not be reflected in the cards in this Pile. The array will be of length `count()`.
     * Returns an array of Card objects
+
+# <a name="selectors"></a> Selectors #
+Selectors are a critical part of the Pile functionality. Support for selectors is very extensive and robust.
+
+A selector is just an object with some special properties. A selector can have none, some or all of these properties, and most of these properties have default values or support more than one format. Here is a nice table describing each one:
+
+<table>
+<tr><th>name</th><th>priority</th><th>type</th><th>description</th></tr>
+
+<tr><td>union</td><td>0</td><td>boolean</td><td>This flag affects the selector object rather than the selection.
+ If it is set to true, then the following selectors will *add* to the selection from the pool of unselected cards.
+ If it is set to false, then the following selectors will *limit* the selection by removing cards from the selected pool if they do not match this selector object in some way. This is an intersection operation, and so it will never increase the size of the selection. The default value for this is <b>true</b>.</td></tr>
+
+<tr><td>index</td><td>1</td><td>a valid index or an array of valid indices</td><td>Selects cards by index. If an index is invalid, it will be ignored.</td></tr>
+
+<tr><td>range</td><td>1</td><td>An object with from, to and step properties, or an array of those kinds of objects</td><td>This uses python-like syntax to specify many indices at once. By default, this will select the index at *from* and then skip *step* of them until it reaches *to*. Step can be positive or negative, but not zero. From and to must be valid indices. The default value for *from* is 0, the default for *to* is `size()` and the default for *step* is 1. To is exclusive, from is inclusive.</td></tr>
+
+<tr><td>suit</td><td>2</td><td>A suit symbol or an array of those</td><td>...</td></tr>
+
+<tr><td>rank</td><td>2</td><td>A rank symbol or an array of those</td><td>...</td></tr>
+
+<tr><td>property</td><td>3</td><td>A string, either "highest" or "lowest"</td><td>...</td></tr>
+</table>
+
+The priority of each of the values above just indicates the order in which those properties are checked. It should not affect the execution of union or intersection operations, but it may influence the order in which cards are added to the selection pool. Note that order is not guaranteed in the selection pool, as a selector merely describes a set. The only thing a selector guarantees is that no card will appear more than once in the selection pool. If a Pile has two cards with the same rank and suit, then those may both appear in the selection pool, but never the same card instance.
+
+Selector objects are not modified during selection operations, so you are able to save them and reuse.
